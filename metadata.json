@@ -1,0 +1,6 @@
+{
+  "name": "StoryMaker AI",
+  "description": "Create exciting English and Swahili stories with scene visuals, Gemini AI voice narration, and shareable short videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
