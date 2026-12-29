@@ -7,7 +7,3 @@ coverage/
 .env*
 !.env.example
 
-.aistudio/
-__vtest_out/
-__vtest_out_v2/
-__vtest_out_v3/
