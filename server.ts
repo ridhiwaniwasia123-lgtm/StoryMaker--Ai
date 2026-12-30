@@ -296,7 +296,30 @@ const STORY_JSON_SCHEMA = {
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: "2mb" }));
+
+const allowedOrigins = [
+  "https://ridhiwaniwasia123-lgtm.github.io",
+  "http://localhost:5173",
+];
+
+app.use((req: Request, res: Response, next) => {
+  const origin = req.headers.origin;
+
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
+app.use(express.json({ limit: "2mb" }));
 
   app.get("/api/health", (_req: Request, res: Response) => {
     res.json({ ok: true, hasKey: Boolean(process.env.GEMINI_API_KEY) });

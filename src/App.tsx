@@ -28,6 +28,8 @@ import { LibraryView } from "./components/LibraryView";
 import { TalkingFruitsStudio } from "./components/TalkingFruitsStudio";
 import { Toast, ToastMessage } from "./components/Toast";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>("create");
   const [currentStory, setCurrentStory] = useState<StoryProject | null>(null);
@@ -67,7 +69,7 @@ export default function App() {
   }) => {
     setIsGenerating(true);
     try {
-      const res = await fetch("/api/stories/generate", {
+      const res = await fetch(`${API_BASE_URL}/api/stories/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(params),
@@ -159,7 +161,7 @@ export default function App() {
     const targetLanguage: StoryLanguage = currentStory.language === "sw" ? "en" : "sw";
     setIsTranslating(true);
     try {
-      const res = await fetch("/api/stories/translate", {
+      const res = await fetch(`${API_BASE_URL}/api/stories/translate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ targetLanguage, story: currentStory }),
@@ -212,7 +214,7 @@ export default function App() {
     voice: VoiceId,
     styleCue: string
   ): Promise<{ audioDataUrl: string; audioDuration: number }> => {
-    const res = await fetch("/api/audio/narrate", {
+    const res = await fetch(`${API_BASE_URL}/api/audio/narrate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -312,7 +314,7 @@ export default function App() {
   const handleRefineScene = async (scene: StoryScene, instruction: string) => {
     if (!currentStory) return;
     try {
-      const res = await fetch("/api/stories/refine-scene", {
+      const res = await fetch(`${API_BASE_URL}/api/stories/refine-scene`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

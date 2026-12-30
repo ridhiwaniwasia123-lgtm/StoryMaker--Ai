@@ -53,6 +53,9 @@ import {
   VideoQuality,
 } from "../lib/exportQuality";
 
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
 interface TalkingFruitsStudioProps {
   onNotify: (type: "success" | "error" | "info", text: string) => void;
 }
@@ -429,7 +432,7 @@ export function TalkingFruitsStudio({ onNotify }: TalkingFruitsStudioProps) {
     stopPlayback();
     setIsGenerating(true);
     try {
-      const res = await fetch("/api/cartoons/generate", {
+      const res = await fetch(`${API_BASE_URL}/api/cartoons/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -523,7 +526,7 @@ export function TalkingFruitsStudio({ onNotify }: TalkingFruitsStudioProps) {
       ? `${fruit.voiceStyle}, expressing ${line.emotion}`
       : "Upbeat, warm animated kids cartoon narrator";
 
-    const res = await fetch("/api/audio/narrate", {
+    const res = await fetch(`${API_BASE_URL}/api/audio/narrate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal,
