@@ -34,6 +34,8 @@ jobs:
         run: npm install 
 
       - name: Build
+        env:
+          VITE_API_BASE_URL: https://storymaker-ai-rszb.onrender.com
         run: npm run build
 
       - name: Upload artifact
