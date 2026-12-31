@@ -365,7 +365,7 @@ app.use(express.json({ limit: "2mb" }));
 
       const interaction = await withRetry(() =>
         ai.interactions.create({
-          model: "gemini-2.5-flash",
+          model: "gemini-helium",
           system_instruction: systemInstruction,
           input: userPrompt,
           store: false,
@@ -469,7 +469,7 @@ app.use(express.json({ limit: "2mb" }));
 
       const interaction = await withRetry(() =>
         ai.interactions.create({
-          model: "gemini-2.5-flash",
+          model: "gemini-helium",
           system_instruction: `You are editing one scene of a ${genre} short story written in ${language}. Keep heading and narration strictly in ${language} and visualPrompt in English with razor-sharp focus, vivid colors, clear foreground/background detail, and clean lighting (no fog, haze, mist, smoke, or blur). Keep narration between 30 and 65 words, vivid and ready for voice narration.`,
           input: `Current heading: ${heading}\nCurrent narration: ${narration}\nCurrent visual direction: ${visualPrompt}\n\nRequested change: ${instruction}`,
           store: false,
@@ -520,7 +520,7 @@ app.use(express.json({ limit: "2mb" }));
 
       const interaction = await withRetry(() =>
         ai.interactions.create({
-          model: "gemini-2.5-flash",
+          model: "gemini-helium",
           system_instruction: `Translate this story JSON into ${langName}. Preserve the exact emotional tone, pacing, and number of scenes. Keep each narration spoken-word ready (no emojis, no markdown).`,
           input: JSON.stringify({
             title: story.title,
@@ -768,7 +768,7 @@ app.use(express.json({ limit: "2mb" }));
 
       const interaction = await withRetry(() =>
         ai.interactions.create({
-          model: "gemini-2.5-flash",
+          model: "gemini-helium",
           system_instruction: systemInstruction,
           input: userPrompt,
           store: false,
